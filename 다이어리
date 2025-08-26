@@ -1,0 +1,49 @@
+import React, { useState } from 'react';
+
+function DiaryPage() {
+  const [entries, setEntries] = useState([]);
+  const [text, setText] = useState('');
+  const [date, setDate] = useState('');
+
+  const handleAddEntry = () => {
+    if (text && date) {
+      setEntries([...entries, { text, date }]);
+      setText('');
+      setDate('');
+    }
+  };
+
+  return (
+    <div style={{ maxWidth: 600, margin: '0 auto', padding: 32 }}>
+      <h1>나의 일기장</h1>
+      <div style={{ marginBottom: 24 }}>
+        <input
+          type="date"
+          value={date}
+          onChange={e => setDate(e.target.value)}
+          style={{ marginRight: 8 }}
+        />
+        <textarea
+          placeholder="오늘의 일기를 적어보세요 :)"
+          value={text}
+          onChange={e => setText(e.target.value)}
+          rows={4}
+          style={{ width: '70%', marginRight: 8 }}
+        />
+        <button onClick={handleAddEntry}>저장하기</button>
+      </div>
+      <ul>
+        {entries
+          .sort((a, b) => b.date.localeCompare(a.date))
+          .map((entry, idx) => (
+            <li key={idx} style={{ marginBottom: 16, borderBottom: '1px solid #eee', paddingBottom: 8 }}>
+              <div><strong>{entry.date}</strong></div>
+              <div>{entry.text}</div>
+            </li>
+          ))}
+      </ul>
+    </div>
+  );
+}
+
+export default DiaryPage;
